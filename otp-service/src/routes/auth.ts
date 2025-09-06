@@ -7,7 +7,7 @@ const router = express.Router();
 router.post("/send-otp", async (req, res) => {
   const { phone } = req.body;
   try {
-    const result = await sendOtp("+91"+phone);
+    const result = await sendOtp(phone);
     res.json(result);
   } catch (error: any) {
     res.status(400).json({ error: error.message });
@@ -18,7 +18,7 @@ router.post("/send-otp", async (req, res) => {
 router.post("/verify-otp", async (req, res) => {
   const { phone, otp } = req.body;
   try {
-    const result = await verifyOtp("+91"+phone, otp);
+    const result = await verifyOtp(phone, otp);
     res.json(result);
   } catch (error: any) {
     res.status(400).json({ error: error.message });
