@@ -6,6 +6,9 @@ dotenv.config();
 const app = express();
 
 app.use(express.json());
+app.get("/", (req, res) => {
+  res.send("Hello, World!");
+});
 app.use("/api/v1", authRoutes);
 
 app.listen(process.env.PORT || 3000, () => {
