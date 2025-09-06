@@ -7,7 +7,7 @@ const router = express.Router();
 router.post("/send-otp", async (req, res) => {
   const { phone } = req.body;
   try {
-    const result = await sendOtp(phone);
+    const result = await sendOtp("+91"+phone);
     res.json(result);
   } catch (error: any) {
     res.status(400).json({ error: error.message });
