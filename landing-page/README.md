@@ -1,56 +1,18 @@
-Sanchara • Landing Page Boilerplate
-==================================
+# Sanchara landing page
 
-Tech stack
-----------
-- Next.js (App Router) + TypeScript
-- Tailwind CSS v4
-- Framer Motion
-- Lucide React
+The project site for Sanchara, live at [sanchara.sreecharandesu.in](https://sanchara.sreecharandesu.in). Sanchara was our Smart India Hackathon 2025 entry for problem statement 25082 (NATPAC, Kerala): a phone app that records trips with the user's consent, so transport planners don't have to rely on paper surveys.
 
-Getting started
----------------
-1. Install dependencies:
+The site walks through the problem, how the app works, the privacy model and the admin side, and has contact, privacy and terms pages.
+
+## Run it
 
 ```bash
 npm install
-```
-
-2. Run the dev server:
-
-```bash
 npm run dev
 ```
 
 Then open http://localhost:3000.
 
-Build & start
--------------
+**Stack:** Next.js (App Router), TypeScript, Tailwind CSS v4, Framer Motion.
 
-```bash
-npm run build
-npm start
-```
-
-Project structure
------------------
-
-```
-src/
-  app/
-    layout.tsx     # App metadata and global layout
-    page.tsx       # Landing composed from components
-    globals.css    # Tailwind + theme tokens
-  components/
-    Navbar.tsx
-    Hero.tsx
-    Features.tsx
-    CTA.tsx
-    Footer.tsx
-```
-
-Branding
---------
-- Update metadata in `src/app/layout.tsx` for titles/OG tags.
-- Replace placeholder gradient/card in `Hero` with imagery.
-- Add real links, pricing, and contact routes as needed.
+**Status:** Finished hackathon build, archived. MIT licensed.
