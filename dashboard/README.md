@@ -1,42 +1,24 @@
-# Sanchara Admin Dashboard
+# Sanchara dashboard
 
-Minimal black & white admin UI for Sanchara, powered by React + Vite.
+Admin dashboard for Sanchara, our Smart India Hackathon 2025 entry for problem statement 25082 (NATPAC, Kerala). Admins sign in to see registered users and guests, trip analytics and charts, and to create other admins.
 
-## Setup
+It talks to the [Sanchara server](https://github.com/naptac-sanchara/server) API.
 
-1) Install dependencies
+## Run it
 
 ```bash
 npm install
-```
-
-2) Configure environment (optional)
-
-Create `.env` and set base URL if needed (defaults to production API):
-
-```bash
-VITE_API_BASE_URL=https://sanchara-api1.sreecharandesu.in
-```
-
-3) Run dev server
-
-```bash
+echo "VITE_API_BASE_URL=https://sanchara-api1.sreecharandesu.in" > .env
 npm run dev
 ```
 
-## Admin Endpoints
+| View | What it shows |
+|---|---|
+| Dashboard | Overview counts |
+| Analytics | Trip and permission charts (Chart.js) |
+| Users / Guests | Registered and guest accounts |
+| Create admin | Adds a new admin account |
 
-Backed by Admin API documented in `backend/admin-readme.md` and live base URL `https://sanchara-api1.sreecharandesu.in`.
+**Stack:** React, TypeScript, Vite, Tailwind, Zustand, Chart.js, Axios.
 
-Key routes used:
-
-- POST `/api/admin/bootstrap-super-admin`
-- POST `/api/admin/signup`
-- POST `/api/admin/signin`
-- POST `/api/admin/create`
-- GET `/api/admin/dashboard`
-
-## Notes
-
-- JWT is persisted in local storage via Zustand.
-- UI is strictly black and white for maximal clarity.
+**Status:** Finished hackathon build, archived. MIT licensed.
