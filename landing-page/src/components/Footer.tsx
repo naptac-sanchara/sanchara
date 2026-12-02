@@ -30,7 +30,8 @@ export function Footer() {
           </span>
         </div>
         <p>
-          © {new Date().getFullYear()} Sanchara. All rights reserved.
+          © {new Date().getFullYear()} Sanchara. All rights reserved.{" "}
+          <a className="hover:text-foreground" href="https://www.sreecharandesu.in" target="_blank" rel="noopener noreferrer">Built by SreeCharan Desu</a>
         </p>
         <nav className="flex items-center gap-4">
           <a className="hover:text-foreground" href="#">Privacy</a>
