@@ -249,10 +249,10 @@ export const listGuestVisits = asyncHandler(async (req: any, res: Response): Pro
 // =============================
 
 export const getAdminOverviewAnalytics = asyncHandler(async (req: any, res: Response): Promise<void> => {
-  const days = Math.max(parseInt((req.query.days as string) || '30', 10), 1);
+  const days = Math.min(Math.max(parseInt((req.query.days as string) || '30', 10) || 30, 1), 3650);
 
   const [metrics, tripAgg, userAgg] = await Promise.all([
-    (async () => await (await computeAdminMetrics))?.() || (await computeAdminMetrics()),
+    computeAdminMetrics(),
     prisma.$queryRawUnsafe<Array<{ day: string; trips: number; distance: number; duration: number }>>(
       `SELECT to_char(date_trunc('day', started_at), 'YYYY-MM-DD') AS day,
               COUNT(*)::int AS trips,
@@ -355,7 +355,7 @@ export const getTripDetailAdmin = asyncHandler(async (req: any, res: Response): 
 });
 
 export const getGuestVisitsTimeSeries = asyncHandler(async (req: any, res: Response): Promise<void> => {
-  const days = Math.max(parseInt((req.query.days as string) || '30', 10), 1);
+  const days = Math.min(Math.max(parseInt((req.query.days as string) || '30', 10) || 30, 1), 3650);
   const rows = await prisma.$queryRawUnsafe<Array<{ day: string; visits: number }>>(
     `SELECT to_char(date_trunc('day', created_at), 'YYYY-MM-DD') AS day, COUNT(*)::int AS visits
      FROM guest_visits
@@ -378,7 +378,8 @@ export const getPermissionsStats = asyncHandler(async (req: any, res: Response):
 
 export const getTripPointsHeatmap = asyncHandler(async (req: any, res: Response): Promise<void> => {
   const since = (req.query.since as string) || '';
-  const where = since ? `WHERE timestamp >= to_timestamp(${Number(since) / 1000})` : '';
+  const sinceMs = Number(since);
+  const where = since && Number.isFinite(sinceMs) ? `WHERE timestamp >= to_timestamp(${sinceMs / 1000})` : '';
   // Aggregate into ~1km bins (approx 0.01 deg). Adjust for your needs.
   const rows = await prisma.$queryRawUnsafe<Array<{ lat: number; lng: number; count: number }>>(
     `SELECT ROUND(lat::numeric, 2)::double precision AS lat,

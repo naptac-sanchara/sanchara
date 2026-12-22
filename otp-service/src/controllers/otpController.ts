@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { sendOTP } from "../utils/twilio";
+import { generateOtp } from "../utils/generateOtp";
 
 export const sendOtpController = async (req: Request, res: Response) => {
   try {
@@ -8,14 +9,13 @@ export const sendOtpController = async (req: Request, res: Response) => {
       return res.status(400).json({ error: "Phone number is required" });
     }
 
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    const otp = generateOtp();
 
     // Send OTP via Twilio
     const result = await sendOTP(phoneNumber, otp);
 
     return res.json({
       success: true,
-      otp, // ⚠️ only for testing, remove in production
       sid: result.sid,
     });
   } catch (error: any) {

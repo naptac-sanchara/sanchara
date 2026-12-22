@@ -9,7 +9,7 @@ export const config = {
     url: process.env.DATABASE_URL || '',
   },
   jwt: {
-    secret: process.env.JWT_SECRET || 'fallback-secret-key',
+    secret: process.env.JWT_SECRET as string,
     expiresIn: process.env.JWT_EXPIRES_IN || '7d',
   },
   // Google OAuth removed
@@ -29,8 +29,8 @@ export const config = {
     host: process.env.EMAIL_HOST || 'smtp.gmail.com',
     port: parseInt(process.env.EMAIL_PORT || '587'),
     secure: process.env.EMAIL_SECURE === 'true',
-    user: process.env.EMAIL_USER || 'noreply.sanchara@gmail.com',
-    password: process.env.EMAIL_PASSWORD || 'nodc wmew efwn etyi',
+    user: process.env.EMAIL_USER || '',
+    password: process.env.EMAIL_PASSWORD || '',
   },
   otp: {
     expiryMinutes: parseInt(process.env.OTP_EXPIRY_MINUTES || '10'),

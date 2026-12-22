@@ -135,9 +135,9 @@ export const batchIngestLocations = asyncHandler(async (req: any, res: Response)
     clientId: p.clientId || null,
   }));
 
-  await prisma.tripPoint.createMany({ data, skipDuplicates: true });
+  const result = await prisma.tripPoint.createMany({ data, skipDuplicates: true });
 
-  res.status(201).json({ success: true, message: 'Batch locations ingested', data: { inserted: data.length } });
+  res.status(201).json({ success: true, message: 'Batch locations ingested', data: { inserted: result.count } });
 });
 
 export const logTripEvent = asyncHandler(async (req: any, res: Response): Promise<void> => {

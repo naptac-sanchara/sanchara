@@ -16,15 +16,16 @@ class PermissionApi {
     required String permission,
   }) async {
     final token = await _getAuthToken();
-    final uri = Uri.parse('$_baseUrl/permissions/status');
+    final uri = Uri.parse('$_baseUrl/permissions/status').replace(
+      queryParameters: {'deviceid': deviceid, 'permission': permission},
+    );
 
-    final res = await http.post(
+    final res = await http.get(
       uri,
       headers: {
         'Content-Type': 'application/json',
         if (token != null) 'Authorization': 'Bearer $token',
       },
-      body: jsonEncode({'deviceid': deviceid, 'permission': permission}),
     );
 
     if (res.statusCode == 200 || res.statusCode == 201) {
@@ -52,7 +53,7 @@ class PermissionApi {
       'permission': permission,
       'status': status,
       if (error != null) 'error': error,
-      if (userId != null) 'userId': userId,
+      if (userId != null) 'userid': userId,
       if (dedicated != null) 'dedicated': dedicated,
     };
 

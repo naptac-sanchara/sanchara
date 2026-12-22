@@ -32,6 +32,20 @@ export const authRateLimiter = rateLimit({
   legacyHeaders: false,
 });
 
+// OTP verification limiter keyed by email (the per-IP limiter alone allows
+// distributed guessing of a 6-digit code). In-memory, so best-effort per instance.
+export const otpVerifyRateLimiter = rateLimit({
+  windowMs: config.otp.expiryMinutes * 60 * 1000,
+  max: 5,
+  keyGenerator: (req) => String(req.body?.email || '').toLowerCase() || 'unknown',
+  message: {
+    success: false,
+    message: 'Too many OTP attempts, please request a new code later.',
+  },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
 // Security headers middleware
 export const securityHeaders = helmet({
   contentSecurityPolicy: {
