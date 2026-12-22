@@ -47,7 +47,7 @@ class ConsentService {
   static Future<void> setAuthToken(String token) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_keyAuthToken, token);
-    debugPrint("✅ Auth token stored: $token");
+    debugPrint("✅ Auth token stored");
   }
 
   // ——————————————————————
