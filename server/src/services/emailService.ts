@@ -1,8 +1,8 @@
-import nodemailer from 'nodemailer';
+import nodemailer, { Transporter, SendMailOptions } from 'nodemailer';
 import { config } from '../config/env';
 
 export class EmailService {
-  private transporter: nodemailer.Transporter;
+  private transporter: Transporter;
   private readonly BRAND_NAME = 'Sanchara';
   private readonly LOGO_URL = 'https://camo.githubusercontent.com/283e86e44dea1df3a9c11a5d5ea37032da347f1ec037c2000b47a130caf06d1a/68747470733a2f2f692e6962622e636f2f4b6a743654644e572f494d472d32303235303930382d5741303031352e6a7067';
   private readonly COLORS = {
@@ -138,7 +138,7 @@ export class EmailService {
         subheading: 'Your contact may need assistance',
         bodyHtml,
       }),
-    } as nodemailer.SendMailOptions;
+    } as SendMailOptions;
 
     try {
       await this.transporter.sendMail(mailOptions);
