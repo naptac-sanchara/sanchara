@@ -4,11 +4,13 @@ Our Smart India Hackathon 2025 entry for problem statement 25082 from NATPAC, Ke
 
 Site: [sanchara.sreecharandesu.in](https://sanchara.sreecharandesu.in) · API: [sanchara-api1.sreecharandesu.in](https://sanchara-api1.sreecharandesu.in)
 
-| Repo | What's in it |
+| Folder | What's in it |
 |---|---|
-| [server](https://github.com/naptac-sanchara/server) | Express + TypeScript API on PostgreSQL (Prisma): email OTP sign-up, trips and GPS ingest, consent logs, SOS, admin analytics |
-| [dashboard](https://github.com/naptac-sanchara/dashboard) | React admin dashboard: users, guests and trip charts |
-| [landing-page](https://github.com/naptac-sanchara/landing-page) | Next.js project site |
+| `mobile/` | Flutter app for trip surveys with GPS and manual entry |
+| `server/` | Express + TypeScript API on PostgreSQL (Prisma): email OTP sign-up, trips and GPS ingest, consent logs, SOS, admin analytics |
+| `dashboard/` | React admin dashboard: users, guests and trip charts |
+| `landing-page/` | Next.js project site |
+| `otp-service/` | Standalone OTP service |
 
 **Stack:** Flutter, TypeScript, Express, Prisma, PostgreSQL, React, Next.js, Vercel.
 
