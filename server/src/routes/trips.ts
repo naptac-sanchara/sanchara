@@ -4,7 +4,6 @@ import { validateRequest } from '../utils/validation';
 import { startTrip, stopTrip, ingestLocation } from '../controllers/tripController';
 import { listTrips, getTripDetail, updateTripDetails, batchIngestLocations, logTripEvent } from '../controllers/tripAnalyticsController';
 import Joi from 'joi';
-import { authRateLimiter } from '../middleware/security';
 
 const router = Router();
 
@@ -13,6 +12,8 @@ const startTripSchema = Joi.object({
   lat: Joi.number().optional(),
   lng: Joi.number().optional(),
   deviceid: Joi.string().optional(),
+  deviceId: Joi.string().optional(),
+  userInitiated: Joi.boolean().optional(),
   modes: Joi.array().items(Joi.string().valid('car', 'bike', 'walk', 'run', 'transit')).optional(),
   companions: Joi.array().items(Joi.object({ name: Joi.string().required(), phone: Joi.string().optional() })).optional(),
   destLat: Joi.number().optional(),
@@ -66,14 +67,14 @@ const eventSchema = Joi.object({
   data: Joi.object().optional(),
 });
 
-router.post('/start-trip', authRateLimiter, authenticateToken, validateRequest(startTripSchema), startTrip);
-router.post('/ingest-location', authRateLimiter, authenticateToken, validateRequest(ingestSchema), ingestLocation);
-router.post('/stop-trip', authRateLimiter, authenticateToken, validateRequest(stopTripSchema), stopTrip);
-router.post('/batch-ingest', authRateLimiter, authenticateToken, validateRequest(batchIngestSchema), batchIngestLocations);
-router.get('/', authRateLimiter, authenticateToken, listTrips);
-router.get('/:tripId', authRateLimiter, authenticateToken, getTripDetail);
-router.patch('/:tripId', authRateLimiter, authenticateToken, validateRequest(updateTripSchema), updateTripDetails);
-router.post('/event', authRateLimiter, authenticateToken, validateRequest(eventSchema), logTripEvent);
+router.post('/start-trip', authenticateToken, validateRequest(startTripSchema), startTrip);
+router.post('/ingest-location', authenticateToken, validateRequest(ingestSchema), ingestLocation);
+router.post('/stop-trip', authenticateToken, validateRequest(stopTripSchema), stopTrip);
+router.post('/batch-ingest', authenticateToken, validateRequest(batchIngestSchema), batchIngestLocations);
+router.get('/', authenticateToken, listTrips);
+router.get('/:tripId', authenticateToken, getTripDetail);
+router.patch('/:tripId', authenticateToken, validateRequest(updateTripSchema), updateTripDetails);
+router.post('/event', authenticateToken, validateRequest(eventSchema), logTripEvent);
 
 export default router;
 

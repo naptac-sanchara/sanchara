@@ -14,6 +14,11 @@ export const upsertCompanion = asyncHandler(async (req: any, res: Response): Pro
   if (!user) throw new CustomError('Unauthorized', 401);
   const { id, name, email, phone } = req.body as { id?: string; name: string; email?: string; phone?: string };
   const data = { userid: user.id, name, email: email || null, phone: phone || null } as any;
+  if (!name || typeof name !== 'string') throw new CustomError('name is required', 400);
+  if (id) {
+    const existing = await prisma.companionContact.findFirst({ where: { id, userid: user.id } });
+    if (!existing) throw new CustomError('Not found', 404);
+  }
   const item = id
     ? await prisma.companionContact.update({ where: { id }, data, })
     : await prisma.companionContact.create({ data });

@@ -3,16 +3,25 @@ import { prisma } from "../config/database";
 import { asyncHandler, CustomError } from "../middleware/errorHandler";
 import { encryptAES, decryptAES } from "../utils/encryption";
 
+const haversineMeters = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+};
+
 // Start a new trip
 export const startTrip = asyncHandler(async (req: any, res: Response): Promise<void> => {
   const user = req.user;
   if (!user) throw new CustomError("Unauthorized", 401);
 
-  const { timestamp, lat, lng, deviceid, modes, companions, destLat, destLng, destAddress } = req.body as {
+  const { timestamp, lat, lng, deviceid: deviceidRaw, deviceId, modes, companions, destLat, destLng, destAddress } = req.body as {
     timestamp?: string | number;
     lat?: number;
     lng?: number;
     deviceid?: string;
+    deviceId?: string;
     modes?: string[];
     companions?: any;
     destLat?: number;
@@ -20,6 +29,7 @@ export const startTrip = asyncHandler(async (req: any, res: Response): Promise<v
     destAddress?: string;
   };
 
+  const deviceid = deviceidRaw ?? deviceId;
   const startedAt = timestamp ? new Date(timestamp) : new Date();
 
   // End any active trip for this user from before (safety guard)
@@ -123,9 +133,23 @@ export const stopTrip = asyncHandler(async (req: any, res: Response): Promise<vo
 
   const endedAt = timestamp ? new Date(timestamp) : new Date();
 
+  // Compute totals so analytics/leaderboard (which sum distance_meters) have data
+  const pts = await prisma.tripPoint.findMany({
+    where: { tripId: trip.id },
+    orderBy: { timestamp: 'asc' },
+    select: { lat: true, lng: true },
+  });
+  let distanceMeters = 0;
+  for (let i = 1; i < pts.length; i++) {
+    distanceMeters += haversineMeters(pts[i - 1].lat, pts[i - 1].lng, pts[i].lat, pts[i].lng);
+  }
+  const durationSeconds = Math.max(0, Math.floor((endedAt.getTime() - trip.startedAt.getTime()) / 1000));
+
   const updated = await prisma.trip.update({
     where: { id: trip.id },
     data: {
+      distanceMeters: Math.round(distanceMeters),
+      durationSeconds,
       endedAt,
       endLat: typeof lat === "number" ? lat : null,
       endLng: typeof lng === "number" ? lng : null,

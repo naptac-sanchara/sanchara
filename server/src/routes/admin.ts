@@ -12,7 +12,8 @@ const adminAuthSchema = Joi.object({
   password: Joi.string().min(8).max(128).required(),
 });
 
-router.post('/signup', authRateLimiter, validateRequest(adminAuthSchema), adminSignUp);
+// Creating admin accounts requires an existing SUPER_ADMIN (use /bootstrap-super-admin for the first one)
+router.post('/signup', authRateLimiter, authenticateToken, authorizeRoles('SUPER_ADMIN'), validateRequest(adminAuthSchema), adminSignUp);
 router.post('/signin', authRateLimiter, validateRequest(adminAuthSchema), adminSignIn);
 
 router.post('/create', authenticateToken, authorizeRoles('SUPER_ADMIN'), validateRequest(adminAuthSchema), createAdminBySuperAdmin);

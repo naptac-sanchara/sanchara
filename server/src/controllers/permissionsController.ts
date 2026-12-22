@@ -1,9 +1,13 @@
 import { Request, Response } from 'express';
 import { prisma } from '../config/database';
-import { asyncHandler } from '../middleware/errorHandler';
+import { asyncHandler, CustomError } from '../middleware/errorHandler';
 
 export const logPermission = asyncHandler(async (req: any, res: Response): Promise<void> => {
-  const { userid , deviceid, permission, status, error } = req.body as { userid?:string; deviceid?: string; permission: string; status: string; error?: string };
+  const { userid: useridRaw, userId, deviceid, permission, status, error } = req.body as { userid?: string; userId?: string; deviceid?: string; permission: string; status: string; error?: string };
+  if (typeof permission !== 'string' || typeof status !== 'string' || !permission || !status) {
+    throw new CustomError('permission and status are required', 400);
+  }
+  const userid = useridRaw ?? userId;
   const row = await prisma.permissionLog.create({ data: { userid: userid || null, deviceid: deviceid || null, permission, status, error: error || null } });
   res.status(201).json({ success: true, message: 'Permission logged', data: { id: row.id } });
 });
