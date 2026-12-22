@@ -1,3 +1,9 @@
+import crypto from "crypto";
+
 export function generateOtp(length = 6): string {
-  return Math.floor(100000 + Math.random() * 900000).toString().substring(0, length);
+  let otp = "";
+  for (let i = 0; i < length; i++) {
+    otp += crypto.randomInt(0, 10).toString();
+  }
+  return otp;
 }

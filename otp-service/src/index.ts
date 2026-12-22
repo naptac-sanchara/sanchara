@@ -13,6 +13,11 @@ app.get("/", (req, res) => {
   res.send("Hello, World!");
 });
 
+if (require.main === module) {
+  const port = process.env.PORT || 3000;
+  app.listen(port, () => console.log(`OTP service listening on port ${port}`));
+}
+
 // Export handler
 export default (req: VercelRequest, res: VercelResponse) => {
   app(req, res);
