@@ -2,7 +2,17 @@
 
 Sanchara records trip surveys on a phone, with the traveller's consent, for transport planners. This was the Smart India Hackathon 2025 entry for NATPAC problem statement 25082.
 
-Site: [sanchara.sreecharandesu.in](https://sanchara.sreecharandesu.in)
+## Live URLs
+
+These hosts were checked on 25 December 2026. Each responded as this project, on Vercel.
+
+| Surface | URL | Check |
+|---|---|---|
+| Project site | [https://sanchara.sreecharandesu.in](https://sanchara.sreecharandesu.in) | HTTP 200. GitHub homepage. Title: Consent-first Trip Data Collection for NATPAC. |
+| Admin dashboard | [https://sanchara-admin.sreecharandesu.in](https://sanchara-admin.sreecharandesu.in) | HTTP 200. Title: Sanchara Admin Dashboard. Bundle calls the API below. |
+| API | [https://sanchara-api1.sreecharandesu.in](https://sanchara-api1.sreecharandesu.in) | HTTP 200. `/api/health` returns `success: true`. |
+
+No separate OTP host responded. `https://sanchara.vercel.app` is a different product and is not this repository.
 
 ## Run
 
@@ -20,8 +30,12 @@ mobile/         Flutter survey app
 server/         Express API
 dashboard/      admin dashboard
 landing-page/   project site
-otp-service/    hackathon OTP service
+otp-service/    optional SMS OTP helper
 ```
+
+## Deploy
+
+Web apps and the API are imported separately on Vercel. See [DEPLOY.md](DEPLOY.md) for root directories and environment variables.
 
 ## License
 

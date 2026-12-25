@@ -1,18 +1,23 @@
 # Sanchara landing page
 
-The project site for Sanchara, live at [sanchara.sreecharandesu.in](https://sanchara.sreecharandesu.in). Sanchara was our Smart India Hackathon 2025 entry for problem statement 25082 (NATPAC, Kerala): a phone app that records trips with the user's consent, so transport planners don't have to rely on paper surveys.
+Project site for Sanchara, live at [https://sanchara.sreecharandesu.in](https://sanchara.sreecharandesu.in). The site explains the NATPAC trip survey, the consent model, and the admin side.
 
-The site walks through the problem, how the app works, the privacy model and the admin side, and has contact, privacy and terms pages.
-
-## Run it
+## Run
 
 ```bash
 npm install
+cp .env.example .env.local   # optional; used only for the API status line
 npm run dev
 ```
 
-Then open http://localhost:3000.
+Open http://localhost:3000.
 
-**Stack:** Next.js (App Router), TypeScript, Tailwind CSS v4, Framer Motion.
+## Vercel
 
-**Status:** Finished hackathon build, archived. MIT licensed.
+Import this repository with **Root Directory** `landing-page`. Framework: Next.js. See [DEPLOY.md](../DEPLOY.md).
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_API_BASE_URL` | No | Footer API health check. The marketing pages load without it. |
+
+**Stack:** Next.js App Router, TypeScript, Tailwind CSS v4.

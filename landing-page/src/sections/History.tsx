@@ -1,32 +1,28 @@
-import { Route, MapPinned } from "lucide-react";
-
 export function History() {
   return (
-    <section id="history" className="py-16 sm:py-24 border-t border-foreground/10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="history" className="border-b border-[var(--line)] py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <h2 className="text-3xl font-bold tracking-tight">Trip history</h2>
-          <p className="mt-3 text-foreground/70">Neat maps, distances, duration, modes, and companions per trip.</p>
+          <h2 className="text-3xl font-semibold tracking-tight">Trip history</h2>
+          <p className="mt-3 text-[var(--muted)]">
+            After sync, a completed trip keeps its map, distance, duration, modes, and companions.
+          </p>
         </div>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          <div className="rounded-xl border border-foreground/10 p-6">
-            <div className="h-10 w-10 rounded-md bg-foreground/10 flex items-center justify-center">
-              <Route className="h-5 w-5" />
-            </div>
-            <h3 className="mt-4 font-semibold">Trip chains</h3>
-            <p className="mt-2 text-sm text-foreground/70">Visualize trip segments and transitions across modes.</p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <div className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-6">
+            <h3 className="font-semibold">Trip chains</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+              Consecutive trips can be read as a chain, including the change from one mode to the next.
+            </p>
           </div>
-          <div className="rounded-xl border border-foreground/10 p-6">
-            <div className="h-10 w-10 rounded-md bg-foreground/10 flex items-center justify-center">
-              <MapPinned className="h-5 w-5" />
-            </div>
-            <h3 className="mt-4 font-semibold">Detailed stats</h3>
-            <p className="mt-2 text-sm text-foreground/70">Distance, duration, pace, and inferred mode confidence.</p>
+          <div className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-6">
+            <h3 className="font-semibold">Trip statistics</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+              Distance, duration, and pace are stored with the confirmed mode so planners can review the record later.
+            </p>
           </div>
         </div>
       </div>
     </section>
   );
 }
-
-
