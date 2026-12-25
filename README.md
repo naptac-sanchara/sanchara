@@ -14,6 +14,8 @@ These hosts were checked on 25 December 2026. Each responded as this project, on
 
 No separate OTP host responded. `https://sanchara.vercel.app` is a different product and is not this repository.
 
+Android APK: [debug-2026-12-25](https://github.com/naptac-sanchara/sanchara/releases/tag/debug-2026-12-25). Download [sanchara-app-release.apk](https://github.com/naptac-sanchara/sanchara/releases/download/debug-2026-12-25/sanchara-app-release.apk). This release build is signed with the Android debug key, so it installs without a Play Store key.
+
 ## Preview URLs
 
 These branch previews were checked on 25 December 2026 for `cursor/vercel-web-apk-d9ad`. Unsigned visits redirect to Vercel Authentication. Each host served this project when opened with the Vercel account.
