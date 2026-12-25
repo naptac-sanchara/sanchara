@@ -14,6 +14,16 @@ These hosts were checked on 25 December 2026. Each responded as this project, on
 
 No separate OTP host responded. `https://sanchara.vercel.app` is a different product and is not this repository.
 
+## Preview URLs
+
+These branch previews were checked on 25 December 2026 for `cursor/vercel-web-apk-d9ad`. Unsigned visits redirect to Vercel Authentication. Each host served this project when opened with the Vercel account.
+
+| Surface | Preview URL | Check |
+|---|---|---|
+| Project site | [https://landing-page-git-cursor-vercel-5c9c72-sreecharan-desus-projects.vercel.app](https://landing-page-git-cursor-vercel-5c9c72-sreecharan-desus-projects.vercel.app) | HTTP 200. Title: Sanchara — Consent-first trip surveys for NATPAC. Footer checks the live API. |
+| Admin dashboard | [https://dashboard-git-cursor-vercel-we-4ce4fe-sreecharan-desus-projects.vercel.app](https://dashboard-git-cursor-vercel-we-4ce4fe-sreecharan-desus-projects.vercel.app) | HTTP 200. Title: Sanchara admin. Bundle calls the live API. `/signin` rewrites to the app. |
+| API | [https://backend-git-cursor-vercel-web-bf9acf-sreecharan-desus-projects.vercel.app](https://backend-git-cursor-vercel-web-bf9acf-sreecharan-desus-projects.vercel.app) | `/api/health` returns `success: true`. Unauthenticated `/api/admin/users` returns 401. |
+
 ## Run
 
 Each folder is its own project. Start from that folder's README:

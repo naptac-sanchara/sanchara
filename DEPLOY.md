@@ -21,6 +21,8 @@ Optional environment variable:
 
 Verified live URL: [https://sanchara.sreecharandesu.in](https://sanchara.sreecharandesu.in) (GitHub homepage).
 
+Branch preview: [https://landing-page-git-cursor-vercel-5c9c72-sreecharan-desus-projects.vercel.app](https://landing-page-git-cursor-vercel-5c9c72-sreecharan-desus-projects.vercel.app). Unsigned visits require Vercel Authentication.
+
 ## Dashboard
 
 | Setting | Value |
@@ -40,9 +42,13 @@ Required environment variable:
 
 Verified live URL: [https://sanchara-admin.sreecharandesu.in](https://sanchara-admin.sreecharandesu.in). After changing `VITE_API_BASE_URL`, redeploy so the new value is baked into the bundle.
 
+Branch preview: [https://dashboard-git-cursor-vercel-we-4ce4fe-sreecharan-desus-projects.vercel.app](https://dashboard-git-cursor-vercel-we-4ce4fe-sreecharan-desus-projects.vercel.app). Unsigned visits require Vercel Authentication.
+
 ## API (`server/`)
 
-The Express + Prisma API already runs on Vercel at [https://sanchara-api1.sreecharandesu.in](https://sanchara-api1.sreecharandesu.in). `/api/health` is live, and unauthenticated admin routes return 401, so the current deploy already has a database. It fits serverless with a pooled PostgreSQL URL. This environment had no Neon connector, so no new database was created.
+The Express + Prisma API already runs on Vercel at [https://sanchara-api1.sreecharandesu.in](https://sanchara-api1.sreecharandesu.in). `/api/health` is live, and unauthenticated admin routes return 401, so the current deploy already has a database. The Vercel `backend` project already has `DATABASE_URL`, so no Neon database was created. It fits serverless with a pooled PostgreSQL URL.
+
+Branch preview: [https://backend-git-cursor-vercel-web-bf9acf-sreecharan-desus-projects.vercel.app](https://backend-git-cursor-vercel-web-bf9acf-sreecharan-desus-projects.vercel.app). Unsigned visits require Vercel Authentication.
 
 | Setting | Value |
 |---|---|
