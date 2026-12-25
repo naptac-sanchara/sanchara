@@ -54,6 +54,18 @@ flutter analyze
 flutter run
 ```
 
+### Android APK
+
+```bash
+flutter build apk --debug
+# or
+flutter build apk --release
+```
+
+This project was created with Flutter 3.32.6. A newer stable SDK may reject the Gradle 8.12 wrapper; use 3.32.6 or upgrade the Android Gradle files before building.
+
+The APK is written under `mobile/build/app/outputs/flutter-apk/`. Do not commit the APK; it is gitignored. Copy `android/app/google-services.json.example` to `android/app/google-services.json` before building if that file is missing. Runtime Firebase and Maps keys still need real values.
+
 ## Project structure
 
 ```

@@ -1,217 +1,115 @@
-import { useEffect, useRef, useState } from "react";
-import { AdminApi } from "../lib/api";
+import { useEffect, useState } from "react";
+import { AdminApi, apiErrorMessage } from "../lib/api";
+import { EmptyState, ErrorBanner, LoadingRows, PageHeader } from "../ui/states";
 
 type Visit = {
-  visitId: string | number;
+  visitId: string;
   ipAddress: string;
   visitTime: string;
-  platform?: string;
-  userAgent?: string;
+  platform?: string | null;
 };
-
-const CACHE_KEY = "guests_cache_v1";
 
 export default function Guests() {
   const [loading, setLoading] = useState(true);
-  const [visits, setVisits] = useState<Visit[] | null>(null);
+  const [visits, setVisits] = useState<Visit[]>([]);
   const [page, setPage] = useState(1);
   const [limit] = useState(20);
   const [total, setTotal] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  const [query, setQuery] = useState("");
-  const [refreshing, setRefreshing] = useState(false);
 
-  const initialFetchedRef = useRef(false);
-  const fetchingRef = useRef(false);
-  const debounceRef = useRef<number | null>(null);
-
-  const normalize = (res: any) => {
-    const body = res?.data ?? res;
-    const data = body?.data ?? body;
-    const items = data?.items ?? [];
-    const totalCount = Number(data?.total ?? data?.totalCount ?? 0) || 0;
-    const mapped: Visit[] = (items || []).map((it: any) => ({
-      visitId: it.id ?? it.visitId ?? it._id ?? "",
-      ipAddress: it.ip_address ?? it.ipAddress ?? it.ip ?? "-",
-      visitTime: it.created_at ?? it.createdAt ?? it.visitTime ?? "",
-      platform: it.platform,
-      userAgent: it.user_agent ?? it.userAgent,
-    }));
-    return { items: mapped, total: totalCount, page: Number(data?.page ?? page) || page };
-  };
-
-  const readCache = (p: number) => {
-    try {
-      const raw = localStorage.getItem(`${CACHE_KEY}_page_${p}`);
-      if (!raw) return null;
-      return JSON.parse(raw);
-    } catch {
-      return null;
-    }
-  };
-
-  const writeCache = (p: number, payload: any) => {
-    try {
-      localStorage.setItem(`${CACHE_KEY}_page_${p}`, JSON.stringify(payload));
-    } catch {}
-  };
-
-  const clearCache = () => {
-    try {
-      Object.keys(localStorage).forEach((k) => {
-        if (k.startsWith(CACHE_KEY)) localStorage.removeItem(k);
-      });
-    } catch {}
-  };
-
-  const fetchPage = async (p = 1, force = false) => {
-    if (fetchingRef.current) return;
-    fetchingRef.current = true;
+  const fetchPage = async (p = 1) => {
     setLoading(true);
     setError(null);
     try {
-      if (!force) {
-        const cached = readCache(p);
-        if (cached) {
-          setVisits(cached.items);
-          setTotal(cached.total);
-          setPage(p);
-          setLoading(false);
-          fetchingRef.current = false;
-          return;
-        }
-      }
-
-      const res: any = await AdminApi.listGuests(p, limit);
-      const { items, total: totalCount } = normalize(res);
+      const res = await AdminApi.listGuests(p, limit);
+      const items = (res.data.items ?? []).map((it) => ({
+        visitId: String(it.id),
+        ipAddress: it.ip_address || "—",
+        visitTime: it.created_at,
+        platform: it.platform,
+      }));
       setVisits(items);
-      setTotal(totalCount);
+      setTotal(res.data.total ?? 0);
       setPage(p);
-      writeCache(p, { items, total: totalCount, page: p, fetchedAt: Date.now() });
-    } catch (err: any) {
-      setError(err?.response?.data?.error || err?.message || "Failed to load guest visits.");
+    } catch (err) {
+      setError(apiErrorMessage(err, "Guest visits could not be loaded."));
       setVisits([]);
       setTotal(0);
     } finally {
       setLoading(false);
-      fetchingRef.current = false;
     }
   };
 
   useEffect(() => {
-    if (initialFetchedRef.current) return;
-    initialFetchedRef.current = true;
-    fetchPage(1);
+    void fetchPage(1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const filtered = (visits ?? []).filter((v) => {
-    if (!query) return true;
-    const q = query.toLowerCase();
-    return (String(v.ipAddress ?? "")).toLowerCase().includes(q) || String(v.visitId).toLowerCase().includes(q);
-  });
-
-  const onSearchChange = (value: string) => {
-    setQuery(value);
-    if (debounceRef.current) window.clearTimeout(debounceRef.current);
-    debounceRef.current = window.setTimeout(() => {
-      if ((!visits || visits.length === 0) && value.trim()) {
-        fetchPage(1, true);
-      }
-    }, 250);
-  };
-
-  const onRefresh = async () => {
-    setRefreshing(true);
-    clearCache();
-    await fetchPage(page, true);
-    setRefreshing(false);
-  };
-
-  const list = filtered;
   const totalPages = Math.max(1, Math.ceil(total / limit));
 
   return (
     <section>
-      <div className="flex items-center justify-between mb-4">
-        <h1 className="text-2xl font-bold">Guest Visits</h1>
-        <div className="flex items-center gap-2">
-          <div className="relative">
-            <input
-              value={query}
-              onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search ip / id..."
-              className="px-3 py-2 border rounded-md w-64 text-sm"
-            />
-            {query && (
-              <button onClick={() => setQuery("")} className="absolute right-1 top-1.5 text-gray-500 text-xs">Clear</button>
-            )}
-          </div>
-          <button onClick={onRefresh} disabled={refreshing} className="px-3 py-2 border rounded-md text-sm">
-            {refreshing ? "Refreshing…" : "Refresh"}
+      <PageHeader
+        title="Guest visits"
+        description="Anonymous sessions recorded when a traveller continues without an account."
+        action={
+          <button
+            type="button"
+            onClick={() => void fetchPage(page)}
+            className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm"
+          >
+            Refresh
           </button>
-        </div>
-      </div>
+        }
+      />
 
-      {error && (
-        <div className="mb-4 text-red-700 bg-red-50 border border-red-200 rounded-md p-3 text-sm">
-          {error}
-        </div>
-      )}
+      {error && <ErrorBanner message={error} />}
 
-      <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
+      <div className="rounded-xl border border-stone-200 bg-white p-4">
         {loading ? (
-          <div className="space-y-2">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="flex items-center gap-4 animate-pulse">
-                <div className="h-4 bg-gray-200 rounded w-1/3" />
-                <div className="h-4 bg-gray-200 rounded w-1/4" />
-                <div className="h-4 bg-gray-200 rounded w-1/6 ml-auto" />
-              </div>
-            ))}
-          </div>
+          <LoadingRows />
+        ) : visits.length === 0 ? (
+          <EmptyState title="No guest visits" body="Guest sessions will appear here after the first visit is recorded." />
         ) : (
-          <>
-            <ul className="divide-y">
-              {list.map((v) => (
-                <li key={String(v.visitId)} className="py-2 flex flex-col sm:flex-row sm:justify-between gap-2">
-                  <div>
-                    <div className="font-medium">{v.ipAddress}</div>
-                    <div className="text-sm text-gray-600">{String(v.visitId)}</div>
+          <ul className="divide-y divide-stone-100">
+            {visits.map((v) => (
+              <li key={v.visitId} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <div className="font-medium">{v.ipAddress}</div>
+                  <div className="text-sm text-slate-600">
+                    {v.platform || "Unknown platform"} · {v.visitId}
                   </div>
-                  <div className="text-sm text-gray-600">
-                    {v.visitTime ? new Date(v.visitTime).toLocaleString() : "-"}
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            {list.length === 0 && !loading && (
-              <div className="text-sm text-gray-500 py-3">No guest visits found.</div>
-            )}
-
-            <div className="mt-4 flex items-center justify-between">
-              <div className="text-sm text-gray-600">Total: {total}</div>
-              <div className="flex items-center gap-2">
-                <button
-                  className="px-3 py-1 border rounded"
-                  disabled={page <= 1}
-                  onClick={() => fetchPage(page - 1)}
-                >
-                  Prev
-                </button>
-                <span className="text-sm">Page {page} / {totalPages}</span>
-                <button
-                  className="px-3 py-1 border rounded"
-                  disabled={page >= totalPages}
-                  onClick={() => fetchPage(page + 1)}
-                >
-                  Next
-                </button>
-              </div>
-            </div>
-          </>
+                </div>
+                <div className="text-sm text-slate-600">
+                  {v.visitTime ? new Date(v.visitTime).toLocaleString() : "—"}
+                </div>
+              </li>
+            ))}
+          </ul>
         )}
+
+        <div className="mt-4 flex items-center justify-between">
+          <div className="text-sm text-slate-600">Total: {total}</div>
+          <div className="flex items-center gap-2">
+            <button
+              className="rounded border border-slate-300 px-3 py-1 text-sm disabled:opacity-50"
+              disabled={page <= 1 || loading}
+              onClick={() => void fetchPage(page - 1)}
+            >
+              Previous
+            </button>
+            <span className="text-sm">
+              Page {page} of {totalPages}
+            </span>
+            <button
+              className="rounded border border-slate-300 px-3 py-1 text-sm disabled:opacity-50"
+              disabled={page >= totalPages || loading}
+              onClick={() => void fetchPage(page + 1)}
+            >
+              Next
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );

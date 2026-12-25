@@ -1,44 +1,37 @@
-import { ShieldAlert, Share2, Trophy, Sparkles } from "lucide-react";
-
 const items = [
   {
     title: "Privacy pauses",
-    description: "Stop tracking in sensitive places or during private trips.",
-    Icon: ShieldAlert,
+    description: "Stop recording in a chosen place or for a private trip without leaving the study.",
   },
   {
-    title: "Safety gestures",
-    description: "Shake phone to alert companions with location.",
-    Icon: Sparkles,
+    title: "Safety alerts",
+    description: "A deliberate gesture could share a location with a listed companion.",
   },
   {
-    title: "Streaks & sharing",
-    description: "Maintain travel streaks, share highlights on social media.",
-    Icon: Share2,
+    title: "Study retention rules",
+    description: "Clearer retention windows and deletion requests once a survey period ends.",
   },
   {
-    title: "Leaderboards",
-    description: "Weekly leaderboards for friendly competition.",
-    Icon: Trophy,
+    title: "Richer planner exports",
+    description: "Origin–destination tables and mode shares prepared for NATPAC review packs.",
   },
 ];
 
 export function Future() {
   return (
-    <section id="future" className="py-16 sm:py-24 border-t border-foreground/10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="future" className="border-b border-[var(--line)] py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <h2 className="text-3xl font-bold tracking-tight">Future scope</h2>
-          <p className="mt-3 text-foreground/70">Planned enhancements for engagement and safety.</p>
+          <h2 className="text-3xl font-semibold tracking-tight">Later work</h2>
+          <p className="mt-3 text-[var(--muted)]">
+            These items were scoped after the hackathon build. They are not live product claims.
+          </p>
         </div>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map(({ title, description, Icon }) => (
-            <div key={title} className="rounded-xl border border-foreground/10 p-6">
-              <div className="h-10 w-10 rounded-md bg-foreground/10 flex items-center justify-center">
-                <Icon className="h-5 w-5" />
-              </div>
-              <h3 className="mt-4 font-semibold">{title}</h3>
-              <p className="mt-2 text-sm text-foreground/70">{description}</p>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map((item) => (
+            <div key={item.title} className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-6">
+              <h3 className="font-semibold">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{item.description}</p>
             </div>
           ))}
         </div>
@@ -46,5 +39,3 @@ export function Future() {
     </section>
   );
 }
-
-

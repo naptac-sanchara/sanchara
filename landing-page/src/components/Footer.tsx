@@ -1,46 +1,81 @@
-import React, { useEffect, useState } from "react";
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+type ApiStatus = "unconfigured" | "checking" | "reachable" | "unreachable";
+
+function apiBaseUrl(): string | null {
+  const value = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
+  if (!value) return null;
+  return value.replace(/\/+$/, "");
+}
 
 export function Footer() {
-  const [isOperational, setIsOperational] = useState<boolean | null>(null);
+  const [status, setStatus] = useState<ApiStatus>(() =>
+    apiBaseUrl() ? "checking" : "unconfigured",
+  );
 
   useEffect(() => {
-    fetch("https://sanchara-api1.sreecharandesu.in//api/health")
-      .then((res) => res.json())
-      .then((data) => {
-        setIsOperational(data.success === false);
+    const base = apiBaseUrl();
+    if (!base) {
+      setStatus("unconfigured");
+      return;
+    }
+
+    const controller = new AbortController();
+    fetch(`${base}/api/health`, { signal: controller.signal })
+      .then(async (res) => {
+        if (!res.ok) {
+          setStatus("unreachable");
+          return;
+        }
+        const data = (await res.json()) as { success?: boolean };
+        setStatus(data.success === true ? "reachable" : "unreachable");
       })
-      .catch(() => setIsOperational(true));
+      .catch(() => {
+        if (!controller.signal.aborted) setStatus("unreachable");
+      });
+
+    return () => controller.abort();
   }, []);
 
+  const statusLabel = {
+    unconfigured: "API URL is not configured",
+    checking: "Checking API status",
+    reachable: "API is reachable",
+    unreachable: "API is unreachable",
+  }[status];
+
+  const statusDot = {
+    unconfigured: "bg-amber-500",
+    checking: "bg-stone-400",
+    reachable: "bg-emerald-600",
+    unreachable: "bg-red-600",
+  }[status];
+
   return (
-    <footer className="border-t border-foreground/10 py-10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-foreground/70">
-        <div className="flex items-center gap-3">
-          {/* Animated green pulse if operational */}
-          {isOperational !== null && (
-            <span className="relative flex h-3 w-3">
-              <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${isOperational ? 'bg-green-400 opacity-75' : 'bg-red-400 opacity-75'}`}></span>
-              <span className={`relative inline-flex rounded-full h-3 w-3 ${isOperational ? 'bg-green-500' : 'bg-red-500'}`}></span>
-            </span>
-          )}
-          <span>
-            {isOperational === null && 'Checking system status...'}
-            {isOperational === true && 'All systems operational'}
-            {isOperational === false && 'System issue detected'}
-          </span>
+    <footer className="border-t border-[var(--line)] py-10">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 text-sm text-[var(--muted)] sm:px-6 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-2.5">
+          <span className={`h-2.5 w-2.5 rounded-full ${statusDot}`} aria-hidden />
+          <span>{statusLabel}</span>
         </div>
         <p>
-          © {new Date().getFullYear()} Sanchara. All rights reserved.{" "}
-          <a className="hover:text-foreground" href="https://www.sreecharandesu.in" target="_blank" rel="noopener noreferrer">Built by SreeCharan Desu</a>
+          © {new Date().getFullYear()} Sanchara. Built for NATPAC, Smart India Hackathon 2025.
         </p>
-        <nav className="flex items-center gap-4">
-          <a className="hover:text-foreground" href="#">Privacy</a>
-          <a className="hover:text-foreground" href="#">Terms</a>
-          <a className="hover:text-foreground" href="#">Support</a>
+        <nav className="flex flex-wrap items-center gap-4" aria-label="Footer">
+          <Link className="hover:text-[var(--foreground)]" href="/privacy">
+            Privacy
+          </Link>
+          <Link className="hover:text-[var(--foreground)]" href="/terms">
+            Terms
+          </Link>
+          <Link className="hover:text-[var(--foreground)]" href="/contact">
+            Contact
+          </Link>
         </nav>
       </div>
     </footer>
   );
 }
-
-

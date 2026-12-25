@@ -1,9 +1,11 @@
-// Tailwind styles are imported via src/main.tsx -> index.css
-import { RouterProvider } from 'react-router-dom'
-import { router } from './routes'
+import { RouterProvider } from "react-router-dom";
+import { isApiConfigured } from "./lib/api";
+import { router } from "./routes";
+import { ConfigMissing } from "./ui/ConfigMissing";
 
 function App() {
-  return <RouterProvider router={router} />
+  if (!isApiConfigured) return <ConfigMissing />;
+  return <RouterProvider router={router} />;
 }
 
-export default App
+export default App;

@@ -1,18 +1,17 @@
 # Sanchara server
 
-The API behind Sanchara, our Smart India Hackathon 2025 entry for problem statement 25082 (NATPAC, Kerala). The mobile app sends trips and GPS points here, and the admin dashboard reads them back.
+API for the Sanchara mobile app and admin dashboard.
 
-Live API: [sanchara-api1.sreecharandesu.in](https://sanchara-api1.sreecharandesu.in)
+Live API: [https://sanchara-api1.sreecharandesu.in](https://sanchara-api1.sreecharandesu.in)
 
 ## What it handles
 
 - Sign-up with email OTP, sign-in, JWT sessions, guest accounts
-- Trips: start, stop, batch GPS ingest, trip events, companions on a trip
-- Consent: logs which permissions a user granted and when
-- SOS events and weekly streaks
-- Admin: a one-time super-admin bootstrap, user and guest lists, trip analytics and a heatmap
+- Trips: start, stop, batch GPS ingest, trip events, companions
+- Consent logs, SOS events, and streaks
+- Admin sign-in, user and guest lists, trip analytics, and a heatmap
 
-## Run it
+## Run locally
 
 ```bash
 npm install
@@ -21,8 +20,12 @@ npm run db:push
 npm run dev
 ```
 
-Data models (Prisma): User, Admin, Trip, TripPoint, TripEvent, PermissionLog, CompanionContact, SOSEvent.
+## Deploy
 
-**Stack:** TypeScript, Express, Prisma, PostgreSQL, Argon2, JWT, Nodemailer, Vercel.
+This API already runs on Vercel. Import with **Root Directory** `server`. Set the variables in `env.example`; do not commit real values. Use a pooled `DATABASE_URL` on serverless.
 
-**Status:** Finished hackathon build, archived. MIT licensed.
+If you need a long-running Node process instead, use `npm run build && npm start` on Railway, Render, Fly.io, or a VM.
+
+See [DEPLOY.md](../DEPLOY.md).
+
+**Stack:** TypeScript, Express, Prisma, PostgreSQL, Argon2, JWT, Nodemailer.
