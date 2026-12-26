@@ -4,27 +4,15 @@ Sanchara records trip surveys on a phone, with the traveller's consent, for tran
 
 ## Live URLs
 
-These hosts were checked on 25 December 2026. Each responded as this project, on Vercel.
+| Surface | URL |
+|---|---|
+| Project site | [https://sanchara.sreecharandesu.in](https://sanchara.sreecharandesu.in) |
+| Admin dashboard | [https://sanchara-admin.sreecharandesu.in](https://sanchara-admin.sreecharandesu.in) |
+| API | [https://sanchara-api1.sreecharandesu.in](https://sanchara-api1.sreecharandesu.in) |
 
-| Surface | URL | Check |
-|---|---|---|
-| Project site | [https://sanchara.sreecharandesu.in](https://sanchara.sreecharandesu.in) | HTTP 200. GitHub homepage. Title: Consent-first Trip Data Collection for NATPAC. |
-| Admin dashboard | [https://sanchara-admin.sreecharandesu.in](https://sanchara-admin.sreecharandesu.in) | HTTP 200. Title: Sanchara Admin Dashboard. Bundle calls the API below. |
-| API | [https://sanchara-api1.sreecharandesu.in](https://sanchara-api1.sreecharandesu.in) | HTTP 200. `/api/health` returns `success: true`. |
-
-No separate OTP host responded. `https://sanchara.vercel.app` is a different product and is not this repository.
+The API health check is `GET /api/health`.
 
 Android APK: [debug-2026-12-25](https://github.com/naptac-sanchara/sanchara/releases/tag/debug-2026-12-25). Download [sanchara-app-release.apk](https://github.com/naptac-sanchara/sanchara/releases/download/debug-2026-12-25/sanchara-app-release.apk). This release build is signed with the Android debug key, so it installs without a Play Store key.
-
-## Preview URLs
-
-These branch previews were checked on 25 December 2026 for `cursor/vercel-web-apk-d9ad`. Unsigned visits redirect to Vercel Authentication. Each host served this project when opened with the Vercel account.
-
-| Surface | Preview URL | Check |
-|---|---|---|
-| Project site | [https://landing-page-git-cursor-vercel-5c9c72-sreecharan-desus-projects.vercel.app](https://landing-page-git-cursor-vercel-5c9c72-sreecharan-desus-projects.vercel.app) | HTTP 200. Title: Sanchara — Consent-first trip surveys for NATPAC. Footer checks the live API. |
-| Admin dashboard | [https://dashboard-git-cursor-vercel-we-4ce4fe-sreecharan-desus-projects.vercel.app](https://dashboard-git-cursor-vercel-we-4ce4fe-sreecharan-desus-projects.vercel.app) | HTTP 200. Title: Sanchara admin. Bundle calls the live API. `/signin` rewrites to the app. |
-| API | [https://backend-git-cursor-vercel-web-bf9acf-sreecharan-desus-projects.vercel.app](https://backend-git-cursor-vercel-web-bf9acf-sreecharan-desus-projects.vercel.app) | `/api/health` returns `success: true`. Unauthenticated `/api/admin/users` returns 401. |
 
 ## Run
 
